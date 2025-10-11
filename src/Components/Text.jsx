@@ -1,6 +1,6 @@
 import React from 'react'
 import { useEffect, useRef } from 'react';
-import { db, setDoc, doc, getDoc } from './config/firebase';
+import { db, setDoc, doc, getDoc } from '../config/firebase';
 import Swal from 'sweetalert2';
 import { Link } from 'react-router-dom';
 
