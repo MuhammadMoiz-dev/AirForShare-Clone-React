@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 const File = () => {
     const inpref = useRef(null);
-    let [Files, SetFiles] = useState([])
+    let [files, SetFiles] = useState([])
 
 
     const handleBrowseClick = () => {
@@ -11,11 +11,14 @@ const File = () => {
     };
 
     const handleFileChange = (e) => {
-        const file = e.target.files;
-        SetFiles(file[0].name)
-        console.log(Files);
-
+        const selectedFiles = Array.from(e.target.files);
+        SetFiles(selectedFiles[0].name)
+        console.log(selectedFiles)
     };
+    function save() {
+        console.log(files);
+    }
+
 
     return (
         <main className="flex-grow p-4 sm:p-8 lg:p-12">
@@ -77,7 +80,7 @@ const File = () => {
                             <button className="px-8 py-3 rounded-xl border border-gray-300 bg-white text-gray-700 font-semibold hover:bg-gray-100 transition">
                                 Delete
                             </button>
-                            <button className="px-8 py-3 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition">
+                            <button onClick={save} className="px-8 py-3 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition">
                                 Save
                             </button>
                         </div>
