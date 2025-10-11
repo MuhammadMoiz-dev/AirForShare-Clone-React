@@ -8,6 +8,7 @@ const CLOUD_NAME = "dkbqwnc8i";
 const UPLOAD_PRESET = "12121212";
 
 const File = () => {
+    const [saving, setSaving] = useState(false);
     const inpref = useRef(null);
     const [uploaded, setUploaded] = useState([]);
     const [loading, setLoading] = useState(false);
@@ -34,6 +35,7 @@ const File = () => {
 
     // 📤 Upload files to Cloudinary
     const handleFileChange = async (e) => {
+
         const selectedFiles = Array.from(e.target.files);
         if (selectedFiles.length === 0) return;
 
@@ -75,7 +77,9 @@ const File = () => {
     };
 
     // 💾 Save to Firestore
+    // 💾 Save to Firestore
     const save = async () => {
+        setSaving(true); // disable button
         try {
             await setDoc(doc(db, "Files", "LA"), {
                 file: uploaded,
@@ -84,14 +88,31 @@ const File = () => {
         } catch (error) {
             toast.error("Error saving files!", { position: "top-center" });
             console.error(error);
+        } finally {
+            setSaving(false); // re-enable button
         }
     };
 
+
     // 🧹 Clear all files
-    const clearAll = () => {
-        setUploaded([]);
-        toast.info("🧹 Cleared all files from UI.", { position: "top-center" });
+    // 🧹 Clear all files from UI and Firestore
+    const clearAll = async () => {
+        try {
+            // Clear Firestore document data
+            await setDoc(doc(db, "Files", "LA"), {
+                file: [], // set file array empty
+            });
+
+            // Clear UI state
+            setUploaded([]);
+
+            toast.success("🧹 All files removed from Firestore!", { position: "top-center" });
+        } catch (error) {
+            console.error("Error clearing files:", error);
+            toast.error("Failed to clear files from Firestore!", { position: "top-center" });
+        }
     };
+
 
     return (
         <main className="flex-grow p-4 sm:p-8 lg:p-12">
@@ -229,10 +250,15 @@ const File = () => {
                             </button>
                             <button
                                 onClick={save}
-                                className="px-8 py-3 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition"
+                                disabled={saving}
+                                className={`px-8 py-3 rounded-xl font-semibold transition ${saving
+                                    ? "bg-gray-400 text-white cursor-not-allowed"
+                                    : "bg-indigo-600 text-white hover:bg-indigo-700"
+                                    }`}
                             >
-                                Save to Firestore
+                                {saving ? "Saving..." : "Save to Firestore"}
                             </button>
+
                         </div>
                     </section>
                 </div>
