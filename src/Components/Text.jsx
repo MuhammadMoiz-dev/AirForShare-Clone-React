@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import { db, setDoc, doc, getDoc } from '../config/firebase';
 import Swal from 'sweetalert2';
 import { Link } from 'react-router-dom';
+import { toast, ToastContainer } from "react-toastify";
 
 
 
@@ -28,12 +29,7 @@ function Text() {
             value: inpref.current.value
 
         }).then(() => {
-
-            Swal.fire({
-                title: "Add Successfully",
-                text: "You clicked the button!",
-                icon: "success"
-            });
+            toast.info("Add Successfully", { position: "top-center" });
         })
     }
     async function del() {
@@ -42,24 +38,27 @@ function Text() {
 
         }).then(() => {
             inpref.current.value = ''
-            Swal.fire({
-                title: "Delete Successfully",
-                text: "You clicked the button!",
-                icon: "error"
-            });
+            toast.error("Delete Successfully", { position: "top-center" });
+
         })
     }
 
 
     return (
         < main className="flex-grow p-4 sm:p-8 lg:p-12" >
-            {/* White Card container, centered and large with a distinct shadow */}
+            <ToastContainer
+                position="top-center"
+                autoClose={2000}
+                hideProgressBar={false}
+                newestOnTop={true}
+                closeOnClick
+                pauseOnHover
+                theme="colored"
+            />
             < div className="max-w-6xl mx-auto my-8 bg-white rounded-xl shadow-2xl overflow-hidden min-h-[500px]" >
                 <div className="flex h-full">
 
-                    {/* Left Sidebar (Icons Panel) - Narrow and white */}
                     <aside className="w-20 bg-gray-50 border-r border-gray-100 flex flex-col items-center py-6 space-y-8">
-                        {/* Menu Icon */}
                         <Link to={'/'}>
                             <button className="text-gray-600 hover:text-indigo-600 transition">
                                 <svg
@@ -79,7 +78,6 @@ function Text() {
                             </button>
                         </Link>
 
-                        {/* Document Icon */}
                         <Link to={'/file'}>
                             <button className="hover:text-indigo-700 transition">
                                 <svg
@@ -100,14 +98,10 @@ function Text() {
                         </Link>
                     </aside>
 
-                    {/* Main Input and Content Area */}
                     <div className="flex-grow p-10 relative">
-                        {/* Heading: "Text" - Very large and bold */}
                         <h1 className="text-6xl font-extrabold text-gray-900 mb-6 tracking-tight">
                             Text
                         </h1>
-
-                        {/* Text Area for input */}
                         <textarea
                             ref={inpref}
                             className="w-full text-lg text-gray-700 placeholder-gray-400 resize-none focus:outline-none h-[calc(100%-120px)]"
@@ -115,8 +109,6 @@ function Text() {
                             rows={10}
                             style={{ minHeight: '300px' }}
                         ></textarea>
-
-                        {/* Save Button - Positioned absolutely at the bottom right */}
                         <div className="absolute bottom-10 flex gap-3  right-10">
                             <button onClick={del} className="px-10 py-3  text-lg font-semibold text-gray-700 bg-white border border-gray-300 rounded-xl shadow-lg hover:shadow-xl transition duration-300 ease-in-out">
                                 Delete
