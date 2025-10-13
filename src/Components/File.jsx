@@ -13,7 +13,6 @@ const File = () => {
     const [uploaded, setUploaded] = useState([]);
     const [loading, setLoading] = useState(false);
 
-    // 📥 Fetch files from Firestore
     useEffect(() => {
         async function fetchFiles() {
             try {
@@ -33,7 +32,6 @@ const File = () => {
         fetchFiles();
     }, []);
 
-    // 📤 Upload files to Cloudinary
     const handleFileChange = async (e) => {
 
         const selectedFiles = Array.from(e.target.files);
@@ -76,10 +74,9 @@ const File = () => {
         toast.success("✅ Files uploaded successfully!", { position: "top-center" });
     };
 
-    // 💾 Save to Firestore
-    // 💾 Save to Firestore
+
     const save = async () => {
-        setSaving(true); // disable button
+        setSaving(true);
         try {
             await setDoc(doc(db, "Files", "LA"), {
                 file: uploaded,
@@ -89,21 +86,14 @@ const File = () => {
             toast.error("Error saving files!", { position: "top-center" });
             console.error(error);
         } finally {
-            setSaving(false); // re-enable button
+            setSaving(false);
         }
     };
-
-
-    // 🧹 Clear all files
-    // 🧹 Clear all files from UI and Firestore
     const clearAll = async () => {
         try {
-            // Clear Firestore document data
             await setDoc(doc(db, "Files", "LA"), {
-                file: [], // set file array empty
+                file: [],
             });
-
-            // Clear UI state
             setUploaded([]);
 
             toast.success("🧹 All files removed from Firestore!", { position: "top-center" });
@@ -116,7 +106,6 @@ const File = () => {
 
     return (
         <main className="flex-grow p-4 sm:p-8 lg:p-12">
-            {/* Toast Notification Container */}
             <ToastContainer
                 position="top-center"
                 autoClose={2000}
@@ -129,7 +118,6 @@ const File = () => {
 
             <div className="max-w-6xl mx-auto my-8 bg-white rounded-xl shadow-2xl overflow-hidden min-h-[500px]">
                 <div className="flex h-full">
-                    {/* Sidebar */}
                     <aside className="w-20 bg-gray-50 border-r border-gray-100 flex flex-col items-center py-6 space-y-8">
                         <Link to={"/"}>
                             <button className="text-gray-600 hover:text-indigo-600 transition">
@@ -166,12 +154,9 @@ const File = () => {
                             </svg>
                         </button>
                     </aside>
-
-                    {/* Main Section */}
                     <section className="flex-1 p-10">
                         <h1 className="text-5xl font-bold text-gray-900 mb-8">Files</h1>
 
-                        {/* Hidden File Input */}
                         <input
                             type="file"
                             ref={inpref}
@@ -179,8 +164,6 @@ const File = () => {
                             className="hidden"
                             multiple
                         />
-
-                        {/* Drop Zone */}
                         <div
                             onClick={() => inpref.current.click()}
                             className="border-2 border-dashed border-gray-300 rounded-2xl flex flex-col justify-center items-center py-24 text-center transition hover:border-indigo-400 hover:bg-indigo-50 cursor-pointer"
@@ -206,8 +189,6 @@ const File = () => {
                                     : "Click or drag files to upload (5MB max each)"}
                             </p>
                         </div>
-
-                        {/* Uploaded File Cards */}
                         <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 mt-10">
                             {uploaded.map((file, index) => (
                                 <div
@@ -239,8 +220,6 @@ const File = () => {
                                 </div>
                             ))}
                         </div>
-
-                        {/* Buttons */}
                         <div className="flex justify-end gap-4 mt-10">
                             <button
                                 onClick={clearAll}
